@@ -1,0 +1,43 @@
+/* Tracy has no dark theme and its colours are hard-coded, in third-party panels too. Instead of recolouring them
+   one by one, the bar, the panels and the bluescreen are inverted as a whole, hues kept: every panel follows.
+
+   --tracy-system-*: dark with the system. Declared on :root and on :host, as Tracy 2.13 renders in shadow roots.
+   --tracy-dark-*: the choice made with the toggle, set on <html> by dark-mode.js; it inherits into the shadow roots
+   and wins over the system. Same values in both files. */
+@media (prefers-color-scheme: dark) {
+	:root,
+	:host {
+		--tracy-system-filter: invert(.9) hue-rotate(180deg);
+		--tracy-system-undo: invert(1) hue-rotate(180deg) contrast(1.25); /* exact inverse of the filter above */
+		--tracy-system-bg: #1a1a1a;
+	}
+
+	/* Tracy 2.13 dumps are already dark with the system */
+	:is(#tracy-debug, #tracy-bs) .tracy-dump.tracy-auto {
+		filter: var(--tracy-dark-undo, var(--tracy-system-undo, none));
+	}
+}
+
+/* on each fixed box itself, never on an ancestor: a filter turns its element into the containing block of
+   its position: fixed descendants (the sticky bluescreen footer would scroll away) */
+#tracy-debug-bar,
+#tracy-debug .tracy-panel,
+#tracy-bs .tracy-bs-main > :not(.tracy-section--error) { /* the red header is fine as it is */
+	filter: var(--tracy-dark-filter, var(--tracy-system-filter, none));
+}
+
+#tracy-bs,
+html.tracy-bs-visible,
+body#tracy-debug { /* a panel opened in a window */
+	background: var(--tracy-dark-bg, var(--tracy-system-bg, white));
+}
+
+/* the toggle goes last, just before the close button, whatever the order the panels were added in */
+#tracy-debug-bar li:has(> span > [data-tracy-dark-toggle], > [data-tracy-action="close"]) {
+	order: 1;
+}
+
+/* pictures, and dumps already dark (dumpTheme: dark), are not inverted */
+:is(#tracy-debug, #tracy-bs) :is(img, .tracy-dump.tracy-dark) {
+	filter: var(--tracy-dark-undo, var(--tracy-system-undo, none));
+}

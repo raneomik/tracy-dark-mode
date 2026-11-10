@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+// Compiles a container with Tracy's extension and this one, then checks what the app would get.
+// Run: php tests/smoke.php   (against any installed nette/di and tracy version)
+
+use Nette\DI\Compiler;
+use Nette\DI\ContainerLoader;
+use Raneomik\NetteTracyDarkMode\DarkModePanel;
+use Raneomik\NetteTracyDarkMode\DarkTracyExtension;
+use Tracy\Bridges\Nette\TracyExtension;
+use Tracy\Debugger;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+// deprecations too, but not what the libraries silence with @
+set_error_handler(static fn (int $no, string $message) => error_reporting() & $no ? throw new ErrorException($message) : false);
+
+$temp = sys_get_temp_dir() . '/tracy-dark-mode-' . getmypid();
+$class = (new ContainerLoader($temp, true))->load(static function (Compiler $compiler): void {
+    $compiler->addExtension('tracy', new TracyExtension(true, true));
+    $compiler->addExtension('tracyDarkMode', new DarkTracyExtension());
+});
+
+$container = new $class();
+$container->initialize();
+
+$css = Debugger::$customCssFiles['darkMode'] ?? null;
+assert(is_string($css) && is_file($css), 'bluescreen stylesheet registered at startup');
+assert($container->getService('tracy.bar')->getPanel('darkMode') instanceof DarkModePanel, 'toggle in the bar');
+
+$tab = (new DarkModePanel())->getTab();
+assert(str_contains($tab, 'data-tracy-dark-toggle') && str_contains($tab, '<style') && str_contains($tab, '<script'));
+
+array_map(unlink(...), glob($temp . '/*') ?: []);
+rmdir($temp);
+
+echo 'OK nette/di ', Composer\InstalledVersions::getPrettyVersion('nette/di'),
+    ', tracy ', Composer\InstalledVersions::getPrettyVersion('tracy/tracy'), "\n";
