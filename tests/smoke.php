@@ -28,13 +28,17 @@ $container->initialize();
 
 $css = Debugger::$customCssFiles['darkMode'] ?? null;
 assert(is_string($css) && is_file($css), 'bluescreen stylesheet registered at startup');
-assert($container->getService('tracy.bar')->getPanel('darkMode') instanceof DarkModePanel, 'toggle in the bar');
+assert($container->getByType(Tracy\Bar::class)->getPanel('darkMode') instanceof DarkModePanel, 'toggle in the bar');
 
 $tab = (new DarkModePanel())->getTab();
 assert(str_contains($tab, 'data-tracy-dark-toggle') && str_contains($tab, '<style') && str_contains($tab, '<script'));
 
 // without Nette
-assert(Debugger::getBar()->addPanel(new DarkModePanel(), 'darkMode')->getPanel('darkMode') instanceof DarkModePanel);
+assert(
+    Debugger::getBar()
+        ->addPanel(new DarkModePanel(), 'darkMode')
+        ->getPanel('darkMode') instanceof DarkModePanel
+);
 
 array_map(unlink(...), glob($temp . '/*') ?: []);
 rmdir($temp);

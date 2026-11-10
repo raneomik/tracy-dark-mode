@@ -28,6 +28,14 @@
       "Raneomik\\TracyDarkMode\\": "src/"
     }
   },
+  "scripts": {
+    "ci": [
+      "@phpstan",
+      "@test"
+    ],
+    "test": "@php tests/smoke.php",
+    "phpstan": "phpstan analyse --no-progress"
+  },
   "minimum-stability": "dev",
   "extra": {
     "nette": {

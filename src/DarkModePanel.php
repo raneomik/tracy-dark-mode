@@ -7,20 +7,14 @@ namespace Raneomik\TracyDarkMode;
 use Tracy\Helpers;
 use Tracy\IBarPanel;
 
-/**
- * The toggle, a tab without panel, which also brings the theme to the bar of the page.
- */
 final class DarkModePanel implements IBarPanel
 {
     public function getTab(): string
     {
-        // the bar of the page only, not each AJAX row added to it
         if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) || isset($_SERVER['HTTP_X_TRACY_AJAX'])) {
             return '';
         }
 
-        // inlined in the tab: Tracy serves its own assets as soon as it is enabled, before the container
-        // (and so this extension) exists, which is too late for Debugger::$customCssFiles on that request
         $nonce = Helpers::getNonce(true);
         $assets = \dirname(__DIR__) . '/assets/dark-mode';
 
