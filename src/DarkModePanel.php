@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Raneomik\NetteTracyDarkMode;
+namespace Raneomik\TracyDarkMode;
 
 use Tracy\Helpers;
 use Tracy\IBarPanel;

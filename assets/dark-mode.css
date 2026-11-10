@@ -12,32 +12,27 @@
 		--tracy-system-bg: #1a1a1a;
 	}
 
-	/* Tracy 2.13 dumps are already dark with the system */
 	:is(#tracy-debug, #tracy-bs) .tracy-dump.tracy-auto {
 		filter: var(--tracy-dark-undo, var(--tracy-system-undo, none));
 	}
 }
 
-/* on each fixed box itself, never on an ancestor: a filter turns its element into the containing block of
-   its position: fixed descendants (the sticky bluescreen footer would scroll away) */
 #tracy-debug-bar,
 #tracy-debug .tracy-panel,
-#tracy-bs .tracy-bs-main > :not(.tracy-section--error) { /* the red header is fine as it is */
+#tracy-bs .tracy-bs-main > :not(.tracy-section--error) {
 	filter: var(--tracy-dark-filter, var(--tracy-system-filter, none));
 }
 
 #tracy-bs,
 html.tracy-bs-visible,
-body#tracy-debug { /* a panel opened in a window */
+body#tracy-debug {
 	background: var(--tracy-dark-bg, var(--tracy-system-bg, white));
 }
 
-/* the toggle goes last, just before the close button, whatever the order the panels were added in */
 #tracy-debug-bar li:has(> span > [data-tracy-dark-toggle], > [data-tracy-action="close"]) {
 	order: 1;
 }
 
-/* pictures, and dumps already dark (dumpTheme: dark), are not inverted */
 :is(#tracy-debug, #tracy-bs) :is(img, .tracy-dump.tracy-dark) {
 	filter: var(--tracy-dark-undo, var(--tracy-system-undo, none));
 }

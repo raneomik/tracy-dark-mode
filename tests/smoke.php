@@ -7,8 +7,8 @@ declare(strict_types=1);
 
 use Nette\DI\Compiler;
 use Nette\DI\ContainerLoader;
-use Raneomik\NetteTracyDarkMode\DarkModePanel;
-use Raneomik\NetteTracyDarkMode\DarkTracyExtension;
+use Raneomik\TracyDarkMode\DarkModePanel;
+use Raneomik\TracyDarkMode\DarkTracyExtension;
 use Tracy\Bridges\Nette\TracyExtension;
 use Tracy\Debugger;
 
@@ -32,6 +32,9 @@ assert($container->getService('tracy.bar')->getPanel('darkMode') instanceof Dark
 
 $tab = (new DarkModePanel())->getTab();
 assert(str_contains($tab, 'data-tracy-dark-toggle') && str_contains($tab, '<style') && str_contains($tab, '<script'));
+
+// without Nette
+assert(Debugger::getBar()->addPanel(new DarkModePanel(), 'darkMode')->getPanel('darkMode') instanceof DarkModePanel);
 
 array_map(unlink(...), glob($temp . '/*') ?: []);
 rmdir($temp);
