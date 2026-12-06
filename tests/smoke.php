@@ -32,6 +32,8 @@ assert($container->getByType(Tracy\Bar::class)->getPanel('darkMode') instanceof 
 
 $tab = (new DarkModePanel())->getTab();
 assert(str_contains($tab, 'data-tracy-dark-toggle') && str_contains($tab, '<style') && str_contains($tab, '<script'));
+assert(str_contains($tab, 'data-tracy-dark-css'), 'the stylesheet the panels opened in a window are given');
+assert(str_contains($tab, "startsWith('tracy_debug_panel_')"), 'pop-out hook');
 
 // without Nette
 assert(

@@ -26,9 +26,9 @@ final class DarkModePanel implements IBarPanel
                 <span data-tracy-dark-toggle role="button" tabindex="0" title="Dark / light theme" style="cursor:pointer">
                     <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5v11a5.5 5.5 0 0 1 0-11z"/></svg>
                 </span>
-                <style class="tracy-debug"{nonce}>{style}</style>
+                <style class="tracy-debug" data-tracy-dark-css{nonce}>{style}</style>
                 <script{nonce}>{jsScript}</script>
-                HTML,
+            HTML,
             [
                 '{nonce}' => $nonce,
                 '{style}' => file_get_contents($assets . '.css'),

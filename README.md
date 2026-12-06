@@ -57,11 +57,12 @@ if (Composer\InstalledVersions::getRootPackage()['dev']) { // false after compos
 
 The `$customCssFiles` line of the next guide goes in the same condition.
 
-### Theme the early bluescreens and the panels opened in a window
+### Theme the early bluescreens
 
-The extension themes the bar, its panels and the bluescreens raised once the container has started.
+The extension themes the bar, its panels (also the ones opened in their own window, which follow the toggle) and
+the bluescreens raised once the container has started.
 Tracy serves its own assets as soon as it is enabled, before any DI extension runs: to also cover a bluescreen
-raised earlier and a panel opened in its own window, add the stylesheet before `enableTracy()`.
+raised earlier, add the stylesheet before `enableTracy()`.
 
 ```php
 // app/Bootstrap.php

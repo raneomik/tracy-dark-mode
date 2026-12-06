@@ -25,7 +25,6 @@
 }
 
 #tracy-bs,
-html.tracy-bs-visible,
 body#tracy-debug {
 	background: var(--tracy-dark-bg, var(--tracy-system-bg, white));
 }

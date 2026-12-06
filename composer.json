@@ -15,7 +15,9 @@
   },
   "require-dev": {
     "nette/di": "^3.2",
-    "phpstan/phpstan-nette": "^2.0@stable"
+    "phpstan/phpstan-nette": "^2.0@stable",
+    "rector/rector": "dev-main",
+    "symplify/easy-coding-standard": "dev-main"
   },
   "suggest": {
     "nette/di": "To enable it with one line of NEON, through DarkTracyExtension"
@@ -29,12 +31,12 @@
     }
   },
   "scripts": {
-    "ci": [
-      "@phpstan",
-      "@test"
-    ],
     "test": "@php tests/smoke.php",
-    "phpstan": "phpstan analyse --no-progress"
+    "rector": "vendor/bin/rector",
+    "ecs": "vendor/bin/ecs",
+    "ecs-fix": "vendor/bin/ecs --fix",
+    "phpstan": "vendor/bin/phpstan analyse --no-progress",
+    "ci": ["@rector", "@ecs", "@phpstan", "@test"]
   },
   "minimum-stability": "dev",
   "extra": {
