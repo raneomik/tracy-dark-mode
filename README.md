@@ -18,7 +18,7 @@ It follows the system (`prefers-color-scheme`); the half-moon tab of the bar swi
 Install the package:
 
 ```shell
-composer require --dev raneomik/tracy-dark-mode
+composer require raneomik/tracy-dark-mode
 ```
 
 With Nette, register the extension:
@@ -31,31 +31,9 @@ extensions:
 Reload a page in debug mode: the bar is dark if your system is, and a 🌗 half-moon tab sits at its right end.
 Click it to switch between dark and light.
 
-> ⚠️ Installed with `--dev`, the class is missing after `composer install --no-dev`: registered in your common
-> config, the extension breaks the production container. See [Keep it out of production](#keep-it-out-of-production).
+In production (`%debugMode%` off), the extension does nothing: register it in your common config.
 
 ## How-to guides
-
-### Keep it out of production
-
-Register the extensions of your `require-dev` packages in a config file of their own:
-
-```neon
-# config/dev.neon
-extensions:
-    tracyDarkMode: Raneomik\TracyDarkMode\DarkTracyExtension
-```
-
-Load it only when Composer installed the dev packages:
-
-```php
-// app/Bootstrap.php
-if (Composer\InstalledVersions::getRootPackage()['dev']) { // false after composer install --no-dev. "%rootDir" may need definition
-    $configurator->addConfig('%rootDir%/config/dev.neon');
-}
-```
-
-The `$customCssFiles` line of the next guide goes in the same condition.
 
 ### Theme the early bluescreens
 
@@ -95,7 +73,7 @@ localStorage.removeItem('tracy-dark-mode');
 
 | Item | Description |
 |------|-------------|
-| `Raneomik\TracyDarkMode\DarkTracyExtension` | DI extension, no option. Registers the stylesheet at container startup and adds the toggle to the bar when Tracy's extension is registered. |
+| `Raneomik\TracyDarkMode\DarkTracyExtension` | DI extension, no option. In debug mode, registers the stylesheet at container startup and adds the toggle to the bar when Tracy's extension is registered. |
 | `Raneomik\TracyDarkMode\DarkModePanel` | Bar panel: the toggle tab, with the stylesheet and the script inlined. It has no panel content, and no tab in AJAX requests. |
 | `assets/dark-mode.css` | The theme. To pass to `Tracy\Debugger::$customCssFiles` for what the panel cannot reach. |
 | `assets/dark-mode.js` | The toggle, mouse and keyboard (<kbd>Enter</kbd>, <kbd>Space</kbd>). Inlined by the panel, nothing to load yourself. |

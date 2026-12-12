@@ -13,12 +13,17 @@ final class DarkTracyExtension extends Nette\DI\CompilerExtension
     #[\Override]
     public function beforeCompile(): void
     {
+        $builder = $this->getContainerBuilder();
+        // production: no bar, no bluescreen, nothing to theme (installed without --dev, the extension stays registered)
+        if (false === ($builder->parameters['debugMode'] ?? true)) {
+            return;
+        }
+
         $this->initialization->addBody(
             'Tracy\Debugger::$customCssFiles[?] = ?;',
             ['darkMode', \dirname(__DIR__) . '/assets/dark-mode.css'],
         );
 
-        $builder = $this->getContainerBuilder();
         if (false === $builder->hasDefinition('tracy.bar')) {
             return;
         }

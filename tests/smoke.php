@@ -18,6 +18,21 @@ require __DIR__ . '/../vendor/autoload.php';
 set_error_handler(static fn (int $no, string $message) => error_reporting() & $no ? throw new ErrorException($message) : false);
 
 $temp = sys_get_temp_dir() . '/tracy-dark-mode-' . getmypid();
+// production: the extension stays registered and does nothing
+$production = (new ContainerLoader($temp, true))->load(static function (Compiler $compiler): void {
+    $compiler->addConfig([
+        'parameters' => [
+            'debugMode' => false,
+        ],
+    ]);
+    $compiler->addExtension('tracy', new TracyExtension(false, false));
+    $compiler->addExtension('tracyDarkMode', new DarkTracyExtension());
+}, 'production');
+$productionContainer = new $production();
+$productionContainer->initialize();
+assert(! isset(Debugger::$customCssFiles['darkMode']), 'no stylesheet in production');
+assert(null === $productionContainer->getByType(Tracy\Bar::class)->getPanel('darkMode'), 'no toggle in production');
+
 $class = (new ContainerLoader($temp, true))->load(static function (Compiler $compiler): void {
     $compiler->addExtension('tracy', new TracyExtension(true, true));
     $compiler->addExtension('tracyDarkMode', new DarkTracyExtension());
