@@ -31,14 +31,14 @@
     }
   },
   "scripts": {
+    "ci": ["@rector", "@ecs", "@phpstan", "@test"],
+    "fix": ["@rector-fix", "@ecs-fix"],
     "test": "@php tests/smoke.php",
     "rector": "vendor/bin/rector --dry-run",
     "rector-fix": "vendor/bin/rector",
     "ecs": "vendor/bin/ecs",
     "ecs-fix": "vendor/bin/ecs --fix",
-    "phpstan": "vendor/bin/phpstan analyse --no-progress",
-    "ci": ["@rector", "@ecs", "@phpstan", "@test"],
-    "fix": ["@rector-fix", "@ecs-fix"]
+    "phpstan": "vendor/bin/phpstan analyse --no-progress"
   },
   "minimum-stability": "dev",
   "extra": {
