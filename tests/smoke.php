@@ -15,7 +15,9 @@ use Tracy\Debugger;
 require __DIR__ . '/../vendor/autoload.php';
 
 // deprecations too, but not what the libraries silence with @
-set_error_handler(static fn (int $no, string $message) => error_reporting() & $no ? throw new ErrorException($message) : false);
+set_error_handler(
+    static fn (int $no, string $message) => error_reporting() & $no ? throw new ErrorException($message) : false
+);
 
 $temp = sys_get_temp_dir() . '/tracy-dark-mode-' . getmypid();
 // production: the extension stays registered and does nothing

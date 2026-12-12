@@ -14,8 +14,8 @@
     "tracy/tracy": "^2.11.4"
   },
   "require-dev": {
-    "nette/di": "^3.2",
-    "phpstan/phpstan-nette": "^2.0@stable",
+    "nette/di": "^v3.2",
+    "phpstan/phpstan-nette": "^2.0",
     "rector/rector": "dev-main",
     "symplify/easy-coding-standard": "dev-main"
   },
@@ -32,11 +32,13 @@
   },
   "scripts": {
     "test": "@php tests/smoke.php",
-    "rector": "vendor/bin/rector",
+    "rector": "vendor/bin/rector --dry-run",
+    "rector-fix": "vendor/bin/rector",
     "ecs": "vendor/bin/ecs",
     "ecs-fix": "vendor/bin/ecs --fix",
     "phpstan": "vendor/bin/phpstan analyse --no-progress",
-    "ci": ["@rector", "@ecs", "@phpstan", "@test"]
+    "ci": ["@rector", "@ecs", "@phpstan", "@test"],
+    "fix": ["@rector-fix", "@ecs-fix"]
   },
   "minimum-stability": "dev",
   "extra": {
