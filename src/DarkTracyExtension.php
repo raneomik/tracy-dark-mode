@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace Raneomik\TracyDarkMode;
 
-use Nette;
+use Nette\DI\Attributes\Hook;
+use Nette\DI\CompilerExtension;
 use Nette\DI\Definitions\ServiceDefinition;
 use Nette\DI\Definitions\Statement;
+use Nette\DI\Phase;
 
-final class DarkTracyExtension extends Nette\DI\CompilerExtension
+final class DarkTracyExtension extends CompilerExtension
 {
-    #[\Override]
-    public function beforeCompile(): void
+    #[Hook(Phase::Register)]
+    public function register(): void
     {
         $builder = $this->getContainerBuilder();
         // production: no bar, no bluescreen, nothing to theme (installed without --dev, the extension stays registered)
